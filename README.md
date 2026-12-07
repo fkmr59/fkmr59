@@ -1,6 +1,6 @@
 # てるみっと（terumitt）
 
-Web アプリを、画面からインフラまで一人で作って運用しています。作ったものは主に [terumitt-dev](https://github.com/terumitt-dev) に置いています。
+Web アプリを、画面からインフラまで一人で作って、そのまま運用もしています。作ったものはだいたい [terumitt-dev](https://github.com/terumitt-dev) に置いてあります。
 
 [![X](https://img.shields.io/badge/X-@terumitt__7101-000000?logo=x&logoColor=white)](https://x.com/terumitt_7101)
 [![Blog](https://img.shields.io/badge/Blog-go--lilaregard.com-1f6feb)](https://go-lilaregard.com)
@@ -12,23 +12,23 @@ Web アプリを、画面からインフラまで一人で作って運用して�
 
 ### myblog — [go-lilaregard.com](https://go-lilaregard.com)
 
-個人ブログ。アプリ、インフラ、CI/CD、監視まで、設計から運用までを一人で担当しています。
+個人ブログです。アプリもインフラも CI/CD も監視も、全部自分で作って運用しています。
 
-- **アプリ:** Rails 8.1（API）、React + TypeScript、Go（X への投稿の連携）
-- **インフラ:** AWS 上に Kubernetes を自前で構築（kubeadm）、Terraform、Cloudflare Tunnel で公開（サーバーへの入口を開けない）
-- **CI/CD・監視:** Drone CI → Amazon ECR → Keel で自動デプロイ、Prometheus と Grafana
+- **アプリ:** Rails 8.1（API）、React + TypeScript、Go（X への自動投稿）
+- **インフラ:** AWS の上に Kubernetes を自前で組んでいます（kubeadm）。Terraform で管理して、公開は Cloudflare Tunnel（サーバー側に入口を開けない）
+- **CI/CD・監視:** Drone CI → Amazon ECR → Keel で自動デプロイ。Prometheus と Grafana で見ています
 
-運用で判断したことの例です。
+運用で悩んで決めたことも、いくつか。
 
-- 踏み台サーバーを廃止して、接続を AWS Systems Manager に一本化しました。入口を減らし、費用も下げています。
-- 費用だけなら NAT インスタンスの方が安くなりますが、AWS が推奨し、運用の手間が少ない NAT Gateway を選びました。
-- PostgreSQL 18 → 19 の更新は、手元の Kubernetes で手順をそのまま予行してから本番で行い、同じ停止時間の中でデータベースのディスクを暗号化しました。
+- 踏み台サーバーをやめて、接続を AWS Systems Manager にまとめました。入口が減って、お金も浮きました。
+- 安さだけなら NAT インスタンスですが、AWS のおすすめで手間も少ない NAT Gateway を残しました。
+- PostgreSQL 18 → 19 の更新は、本番の手順をまるごと手元の Kubernetes で試してから本番でやりました。ついでに、同じメンテナンスの時間でデータベースのディスクを暗号化しています。
 
 リポジトリ: [backend](https://github.com/terumitt-dev/myblog-backend) / [frontend](https://github.com/terumitt-dev/myblog-frontend) / [dispatch](https://github.com/terumitt-dev/myblog-dispatch)（インフラの定義は非公開）
 
 ### ミツアミ
 
-3 つの AI「理性」「感情」「本能」が質問に賛否を出し、多数決で結論を返す仕組みです。ユニットごとに言語と推論の仕組みを変えています。
+「理性」「感情」「本能」の 3 つの AI が質問に賛成・反対を出して、多数決で答えを返す仕組みです。ユニットごとに、言語も推論の仕組みもバラバラにしてみました。
 
 - **司令塔:** Rails API
 - **理性:** Python（FastAPI、PyTorch）
@@ -40,7 +40,7 @@ Web アプリを、画面からインフラまで一人で作って運用して�
 
 ### bokke-soul
 
-点群（レーザースキャン）の世界を歩く、ソウルライク風の探索ゲームです。建設・測量の現場で使われる点群データを、掃除・メッシュ化・軽量化して、歩き回れる世界にしています。
+点群（レーザースキャン）の世界を歩き回る、ソウルライク風の探索ゲームです。建設や測量の現場で使う点群データを、掃除して、メッシュにして、軽くして、歩ける世界にしています。
 
 - **技術:** Godot（GDScript）、点群の加工は Python
 
@@ -48,7 +48,7 @@ Web アプリを、画面からインフラまで一人で作って運用して�
 
 ### kanji-note（幹事ノート）— [kanji.go-lilaregard.com](https://kanji.go-lilaregard.com/)
 
-飲み会の幹事向けの Web アプリです。候補日の投票、決まった日の連絡文づくり、傾斜をつけた割り勘と集金の確認ができます。参加者はログイン不要で、回答は幹事自身の Google スプレッドシートに保存します。
+飲み会の幹事さん向けの Web アプリです。候補日の投票、決まった日のお知らせ文づくり、傾斜つきの割り勘と集金チェックまでできます。参加する人はログインいらずで、回答は幹事さん自身の Google スプレッドシートに入ります。
 
 - **技術:** TypeScript、静的サイト、Google Apps Script
 
@@ -56,12 +56,12 @@ Web アプリを、画面からインフラまで一人で作って運用して�
 
 ## AI との開発
 
-AI を相棒にして開発しています。調べる、書く、確かめるは AI と一緒に進め、何を作るか、本番をどう変えるかは自分で判断します。
+AI を相棒にして開発しています。調べる・書く・確かめるは AI と一緒に。何を作るか、本番をどう変えるかは、自分で決めます。
 
-- **設計・実装・調査:** Claude Code と一緒に進めます。たとえば PostgreSQL の更新では、本番の手順をそのまま手元の Kubernetes で予行し、そのままでは本番で失敗する箇所を見つけて、直してから実行しました。
-- **レビュー:** PR ごとに Claude と Codex がレビューします。両方が問題なしと判断したときだけ自動で承認され、マージは自分で行います。レビューの観点は `CLAUDE.md` と `AGENTS.md` に書いています。
+- **設計・実装・調査:** Claude Code と一緒に進めています。たとえば PostgreSQL の更新では、本番の手順をそのまま手元で試して、このままだと本番で失敗するところを見つけて、直してから本番に流しました。
+- **レビュー:** PR を出すと、Claude と Codex がレビューしてくれます。両方 OK のときだけ自動で承認されて、マージは自分でします。レビューの観点は `CLAUDE.md` と `AGENTS.md` に書いてあります。
 - **AI を組み込む:** ミツアミでは、PyTorch、llama.cpp、ONNX Runtime で動くモデルを、それぞれ別の言語のサービスとして動かしています。
-- **守っていること:** パスワードや鍵などの秘密は AI に渡しません。本番に影響する操作（マージ、本番の更新の実行）は、自分で内容を確認してから行います。
+- **気をつけていること:** パスワードや鍵は AI に渡しません。マージや本番の更新みたいに本番に響く操作は、中身を自分で見てから実行します。
 
 ## Skills
 
