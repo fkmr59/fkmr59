@@ -54,6 +54,15 @@ Web アプリを、画面からインフラまで一人で作って運用して�
 
 リポジトリ: [kanji-note](https://github.com/terumitt-dev/kanji-note)
 
+## AI との開発
+
+AI を相棒にして開発しています。調べる、書く、確かめるは AI と一緒に進め、何を作るか、本番をどう変えるかは自分で判断します。
+
+- **設計・実装・調査:** Claude Code と一緒に進めます。たとえば PostgreSQL の更新では、本番の手順をそのまま手元の Kubernetes で予行し、そのままでは本番で失敗する箇所を見つけて、直してから実行しました。
+- **レビュー:** PR ごとに Claude と Codex がレビューします。両方が問題なしと判断したときだけ自動で承認され、マージは自分で行います。レビューの観点は `CLAUDE.md` と `AGENTS.md` に書いています。
+- **AI を組み込む:** ミツアミでは、PyTorch、llama.cpp、ONNX Runtime で動くモデルを、それぞれ別の言語のサービスとして動かしています。
+- **守っていること:** パスワードや鍵などの秘密は AI に渡しません。本番に影響する操作（マージ、本番の更新の実行）は、自分で内容を確認してから行います。
+
 ## Skills
 
 | 分野 | 使っているもの |
@@ -62,3 +71,4 @@ Web アプリを、画面からインフラまで一人で作って運用して�
 | フレームワーク | Ruby on Rails、React、FastAPI、axum、Godot |
 | インフラ | AWS、Kubernetes、Terraform、Cloudflare、Docker、PostgreSQL |
 | CI/CD・監視 | Drone CI、GitHub Actions、Prometheus、Grafana |
+| AI | Claude Code、Codex（PR のレビュー）、PyTorch、llama.cpp、ONNX Runtime |
