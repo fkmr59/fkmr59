@@ -77,8 +77,8 @@ AI を相棒にして開発しています。調べる・書く・確かめる�
 
 | 分野 | 使っているもの |
 |---|---|
-| 言語 | Ruby、TypeScript、Go、Python、Rust、GDScript |
-| フレームワーク | Ruby on Rails、React、FastAPI、axum、Godot |
+| 言語 | Ruby、TypeScript、Go、Python、GDScript |
+| フレームワーク | Ruby on Rails、React、Godot |
 | インフラ | AWS、Kubernetes、Terraform、Cloudflare、Docker、PostgreSQL |
 | CI/CD・監視 | Drone CI、GitHub Actions、Prometheus、Grafana |
 | AI | Claude Code、Codex、MCP |
