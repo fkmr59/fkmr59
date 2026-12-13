@@ -10,7 +10,7 @@ Web アプリを、画面からインフラまで一人で作って、そのま�
 
 ## Works
 
-### myblog — [go-lilaregard.com](https://go-lilaregard.com)
+### myblog（公開中）— [go-lilaregard.com](https://go-lilaregard.com)
 
 個人ブログです。アプリもインフラも CI/CD も監視も、全部自分で作って運用しています。
 
@@ -26,27 +26,37 @@ Web アプリを、画面からインフラまで一人で作って、そのま�
 
 リポジトリ: [backend](https://github.com/terumitt-dev/myblog-backend) / [frontend](https://github.com/terumitt-dev/myblog-frontend) / [dispatch](https://github.com/terumitt-dev/myblog-dispatch)（インフラの定義は非公開）
 
-### ミツアミ
+### ミツアミ（開発の初期）
 
-「理性」「感情」「本能」の 3 つの AI が質問に賛成・反対を出して、多数決で答えを返す仕組みです。ユニットごとに、言語も推論の仕組みもバラバラにしてみました。
+「理性」「感情」「本能」の 3 つの AI が質問に賛成・反対を出して、多数決で答えを返す仕組みを作ろうとしています。ユニットごとに、言語も推論の仕組みも変える設計です。
 
-- **司令塔:** Rails API
-- **理性:** Python（FastAPI、PyTorch）
-- **感情:** Go（net/http、llama.cpp）
-- **本能:** Rust（axum、ONNX Runtime）
-- **画面:** React
+今は雛形の段階で、動くのはヘルスチェックだけ。多数決と AI の推論はこれからです。
+
+- **予定の構成:** 司令塔は Rails API、理性は Python、感情は Go、本能は Rust、画面は React
 
 リポジトリ: [backend](https://github.com/terumitt-dev/mitsuami-backend) / [frontend](https://github.com/terumitt-dev/mitsuami-frontend) / [理性](https://github.com/terumitt-dev/mitsuami-unit-python) / [感情](https://github.com/terumitt-dev/mitsuami-unit-go) / [本能](https://github.com/terumitt-dev/mitsuami-unit-rust)
 
-### bokke-soul
+### bokke-soul（開発中）
 
 点群（レーザースキャン）の世界を歩き回る、ソウルライク風の探索ゲームです。建設や測量の現場で使う点群データを、掃除して、メッシュにして、軽くして、歩ける世界にしています。
 
 - **技術:** Godot（GDScript）、点群の加工は Python
 
+手元では歩き回れます。公開・配布はこれからです。
+
 リポジトリ: [bokke-soul](https://github.com/terumitt-dev/bokke-soul)
 
-### kanji-note（幹事ノート）— [kanji.go-lilaregard.com](https://kanji.go-lilaregard.com/)
+### ScissAIhands（開発中）
+
+Final Cut Pro の編集を、Claude Code や Codex から MCP 経由で手伝わせるツールです。素材の音と動きから見せ場の候補を拾い、マーカーやスローを入れた下書きの FCPXML を作ります。仕上げは人が FCP で行い、処理は手元の Mac で完結します。
+
+手元の Mac で使える機能があります。未確認の部分は README に書いています。
+
+- **技術:** Python、MCP、ffmpeg、FCPXML
+
+リポジトリ: [scissaihands](https://github.com/terumitt-dev/scissaihands)
+
+### kanji-note（幹事ノート）（公開中）— [kanji.go-lilaregard.com](https://kanji.go-lilaregard.com/)
 
 飲み会の幹事さん向けの Web アプリです。候補日の投票、決まった日のお知らせ文づくり、傾斜つきの割り勘と集金チェックまでできます。参加する人はログインいらずで、回答は幹事さん自身の Google スプレッドシートに入ります。
 
@@ -60,15 +70,15 @@ AI を相棒にして開発しています。調べる・書く・確かめる�
 
 - **設計・実装・調査:** Claude Code と一緒に進めています。たとえば PostgreSQL の更新では、本番の手順をそのまま手元で試して、このままだと本番で失敗するところを見つけて、直してから本番に流しました。
 - **レビュー:** PR を出すと、Claude と Codex がレビューしてくれます。両方 OK のときだけ自動で承認されて、マージは自分でします。レビューの観点は `CLAUDE.md` と `AGENTS.md` に書いてあります。
-- **AI を組み込む:** ミツアミでは、PyTorch、llama.cpp、ONNX Runtime で動くモデルを、それぞれ別の言語のサービスとして動かしています。
+- **AI を組み込む:** クラウド型の AI（Claude Code など）を道具として使っています。ScissAIhands は、Claude Code や Codex から使えるツール（MCP）として作っています。ミツアミは、手元で動く AI とクラウドの AI を組み合わせる形を目指していて、今は設計の段階です。
 - **気をつけていること:** パスワードや鍵は AI に渡しません。マージや本番の更新みたいに本番に響く操作は、中身を自分で見てから実行します。
 
 ## Skills
 
 | 分野 | 使っているもの |
 |---|---|
-| 言語 | Ruby、TypeScript、Go、Python、Rust、GDScript |
-| フレームワーク | Ruby on Rails、React、FastAPI、axum、Godot |
+| 言語 | Ruby、TypeScript、Go、Python、GDScript |
+| フレームワーク | Ruby on Rails、React、Godot |
 | インフラ | AWS、Kubernetes、Terraform、Cloudflare、Docker、PostgreSQL |
 | CI/CD・監視 | Drone CI、GitHub Actions、Prometheus、Grafana |
-| AI | Claude Code、Codex（PR のレビュー）、PyTorch、llama.cpp、ONNX Runtime |
+| AI | Claude Code、Codex、MCP |
