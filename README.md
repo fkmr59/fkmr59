@@ -23,6 +23,7 @@ Web アプリを、画面からインフラまで一人で作って、そのま�
 - 踏み台サーバーをやめて、接続を AWS Systems Manager にまとめました。入口が減って、お金も浮きました。
 - 安さだけなら NAT インスタンスですが、AWS のおすすめで手間も少ない NAT Gateway を残しました。
 - PostgreSQL 18 → 19 の更新は、本番の手順をまるごと手元の Kubernetes で試してから本番でやりました。ついでに、同じメンテナンスの時間でデータベースのディスクを暗号化しています。
+- 入口に使っていた Ingress NGINX が、公式にサポート終了になりました。サポートが終わる前に Traefik に移しています。本番と同じ設定を手元で試して、戻せる形で並行稼働させてから切り替えました。
 
 リポジトリ: [backend](https://github.com/terumitt-dev/myblog-backend) / [frontend](https://github.com/terumitt-dev/myblog-frontend) / [dispatch](https://github.com/terumitt-dev/myblog-dispatch)（インフラの定義は非公開）
 
